@@ -1,5 +1,5 @@
 {
   "formato": 1,
-  "contenido": "{\"app\":\"first-pos\",\"version\":\"0.54.1\",\"fecha\":\"2026-12-26\",\"notas\":\"Versión de prueba: comprueba que FIRST POS se actualiza sola. Mismo contenido que 0.54.0.\",\"windows\":{\"url\":\"https://github.com/firstpos/descargas/releases/download/v0.54.1/FIRST-POS-0.54.1-instalador.exe\",\"tamano\":124091371,\"sha512\":\"S696nh+DVDjw8xK6vUHpWpbcVBMzQr+wM4AtXqfm2Haw7BJAqr03rpWHreTx6m6F9HDbKzLq6jEJj5aBn1znFQ==\",\"pagina\":\"https://github.com/firstpos/descargas/releases/tag/v0.54.1\"},\"mac\":{\"pagina\":\"https://github.com/firstpos/descargas/releases/tag/v0.54.1\"}}",
-  "firma": "tqjr31Hl67oz9lSPu697y9QHrr1EB+YIv0K0FEVsyXNNTAUI2LVWmMY6oUHWDD7zdp51FxXu63aDqe/EaTPfBQ=="
+  "contenido": "{\"app\":\"first-pos\",\"version\":\"0.55.0\",\"fecha\":\"2026-12-26\",\"notas\":\"Aviso de versión nueva en notificaciones y en una ventana; la casilla «Instalar al cerrar» ya no se ve sin versión lista; se borran los instaladores ya usados.\",\"windows\":{\"url\":\"https://github.com/firstpos/descargas/releases/download/v0.55.0/FIRST-POS-0.55.0-instalador.exe\",\"tamano\":124093275,\"sha512\":\"uU1A5eKiIPRjiLzfctmnQ6zLVnkgvn3rN/O/Zlugj86C7SyZEYrHkAfQ/dirL0paCgKj6U7z8n8WZDnTN8ZWig==\",\"pagina\":\"https://github.com/firstpos/descargas/releases/tag/v0.55.0\"},\"mac\":{\"pagina\":\"https://github.com/firstpos/descargas/releases/tag/v0.55.0\"}}",
+  "firma": "kY19ni5KiWky8QXCnWbm28p+txvXrZP8hvZd7kR5Y7Bzi6D3csc4xlFPIJuJJo2I5nn2VBxzdpt5ZJNE9S/eCA=="
 }
