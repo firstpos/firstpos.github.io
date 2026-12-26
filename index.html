@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FIRST POS · Punto de venta para tu negocio</title>
-  <meta name="description" content="FIRST POS lleva tus ventas, tu inventario y tu caja en un solo lugar, incluso sin internet. Pruébalo en la página.">
-  <meta name="theme-color" content="#111318">
   <meta name="robots" content="noindex">
+  <title>FIRST POS · Punto de venta para tu negocio</title>
+  <meta name="description" content="FIRST POS lleva tus ventas, tu inventario y tu caja en un solo lugar, incluso sin internet.">
+  <meta name="theme-color" content="#111318">
   <link rel="icon" href="img/first.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilos.css">
 </head>
@@ -26,16 +26,16 @@
   </header>
 
   <main id="contenido">
-    <!-- Inicio: el mensaje a la izquierda y la caja de demostración a la derecha. -->
+    <!-- Inicio: el mensaje a la izquierda y el panel de control a la derecha. -->
     <section class="inicio">
       <div class="contenedor inicio-fila">
         <div class="inicio-texto">
           <p class="etiqueta">Punto de venta para Windows y Mac</p>
           <h1>Vende, cuenta y cierra la caja <span class="resalte">sin perder el hilo.</span></h1>
-          <p class="inicio-bajada">FIRST lleva tus ventas, tu inventario y tu efectivo en un solo lugar, incluso cuando se va el internet. No hace falta que te lo creamos: <strong>toca un producto de la caja y cóbralo.</strong></p>
+          <p class="inicio-bajada">FIRST lleva tus ventas, tu inventario y tu efectivo en un solo lugar, incluso cuando se va el internet. <strong>Lo que vendiste hoy, lo que se está acabando y cómo va la caja, en una sola pantalla.</strong></p>
           <div class="acciones">
             <a href="#planes" class="boton boton-primario">Ver planes</a>
-            <a href="#demo" class="boton boton-secundario solo-movil">Probar la caja</a>
+            <a href="#dia" class="boton boton-secundario">Cómo funciona</a>
           </div>
           <ul class="sellos" aria-label="Lo esencial">
             <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01"/><path d="M3 3l18 18"/></svg>Vende sin internet</li>
@@ -44,56 +44,17 @@
           </ul>
         </div>
 
-        <div class="demo" id="demo" aria-label="Caja de demostración con datos ficticios">
-          <div class="demo-barra">
-            <img src="img/first.svg" alt="" width="64" height="16">
-            <span class="demo-caja">Caja 1 · Ana</span>
-            <label class="interruptor" title="Apaga el internet y sigue vendiendo">
-              <input type="checkbox" id="demoInternet" checked>
-              <span class="interruptor-pista" aria-hidden="true"></span>
-              <span class="interruptor-texto" id="demoInternetTexto">Con internet</span>
-            </label>
+        <!-- The POS dashboard with a fictional bakery; it leans toward the mouse. -->
+        <div class="vista">
+          <div class="vista-marco">
+            <img src="img/dashboard.webp" width="2160" height="1350" alt="Panel de control de FIRST POS con las ventas del día, los productos por acabarse y los medios de pago de una panadería ficticia">
+            <span class="vista-brillo" aria-hidden="true"></span>
           </div>
-          <p class="demo-guia" id="demoGuia" aria-live="polite"><span class="paso">1</span> Toca un producto para agregarlo</p>
-          <div class="demo-cuerpo">
-            <div class="demo-productos" id="demoProductos"></div>
-            <aside class="demo-ticket" aria-label="Venta actual">
-              <h2 class="demo-titulo">Venta actual</h2>
-              <ul class="demo-lineas" id="demoLineas"><li class="vacio">Todavía no hay productos</li></ul>
-              <div class="demo-total"><span>Total</span><strong id="demoTotal">$ 0</strong></div>
-              <button type="button" class="boton boton-primario boton-ancho" id="demoCobrar" disabled>Cobrar</button>
-            </aside>
-          </div>
-          <div class="demo-kardex">
-            <h2 class="demo-titulo">Inventario, en vivo</h2>
-            <ul id="demoKardex" aria-live="polite"><li class="vacio">Cada venta descuenta el inventario y deja su movimiento aquí.</li></ul>
-          </div>
-
-          <!-- Cobro dentro de la caja de demostración. -->
-          <div class="demo-cobro" id="demoCobro" hidden>
-            <div class="demo-cobro-caja" role="dialog" aria-modal="true" aria-labelledby="demoCobroTitulo">
-              <h2 id="demoCobroTitulo">Cobrar <span id="demoCobroTotal"></span></h2>
-              <div class="pestanas" role="group" aria-label="Medio de pago">
-                <button type="button" class="pestana activa" data-medio="efectivo" aria-pressed="true">Efectivo</button>
-                <button type="button" class="pestana" data-medio="transferencia" aria-pressed="false">Transferencia</button>
-              </div>
-              <div id="demoEfectivo">
-                <p class="sutil">¿Con cuánto te paga?</p>
-                <div class="billetes" id="demoBilletes"></div>
-                <p class="cambio" id="demoCambio"></p>
-              </div>
-              <div class="fila-botones">
-                <button type="button" class="boton boton-secundario" id="demoCancelar">Volver</button>
-                <button type="button" class="boton boton-primario" id="demoConfirmar">Confirmar venta</button>
-              </div>
-            </div>
-          </div>
-          <p class="demo-aviso" id="demoAviso" role="status"></p>
         </div>
       </div>
     </section>
 
-    <!-- Un día con FIRST: cuatro momentos; el último usa las ventas de la demo. -->
+    <!-- Un día con FIRST: cuatro momentos; el último deja contar la caja de un día ficticio. -->
     <section class="seccion" id="dia">
       <div class="contenedor">
         <p class="etiqueta">Un día con FIRST</p>
@@ -119,10 +80,10 @@
             <h3>Cierras la caja</h3>
             <p>FIRST ya sabe cuánto debería haber. Tú solo cuentas.</p>
             <div class="corte">
-              <div class="corte-fila"><span>Debería haber</span><strong id="corteEsperado">$ 50.000</strong></div>
+              <div class="corte-fila"><span>Debería haber</span><strong id="corteEsperado">$ 286.500</strong></div>
               <label class="corte-fila" for="corteContado"><span>Contaste</span>
                 <input id="corteContado" inputmode="numeric" autocomplete="off" placeholder="Escribe el valor"></label>
-              <p class="corte-resultado" id="corteResultado" aria-live="polite">Base de $ 50.000 más el efectivo que cobres en la caja de arriba.</p>
+              <p class="corte-resultado" id="corteResultado" aria-live="polite">Base de $ 50.000 más $ 236.500 cobrados en efectivo. Escribe lo que contaste.</p>
             </div>
           </li>
         </ol>
@@ -139,7 +100,7 @@
           <label class="interruptor interruptor-grande">
             <input type="checkbox" id="panelInternet" checked>
             <span class="interruptor-pista" aria-hidden="true"></span>
-            <span class="interruptor-texto" id="panelInternetTexto">Con internet: apágalo y vuelve a vender arriba</span>
+            <span class="interruptor-texto" id="panelInternetTexto">Con internet: apágalo y mira</span>
           </label>
         </article>
         <article class="panel">
@@ -198,7 +159,7 @@
         <details><summary>¿Puedo usar varias cajas?</summary><p>Sí, desde el plan Standard (hasta 3) y en Pro (hasta 10). Las cajas trabajan en la misma red del negocio y comparten inventario y usuarios.</p></details>
         <details><summary>¿Qué pasa con mis datos si cancelo?</summary><p>Siguen en tu computador. Puedes verlos, exportarlos y respaldarlos siempre.</p></details>
         <details><summary>¿Puedo cambiar de plan?</summary><p>Sí. Al subir se activan las funciones nuevas; al bajar no se borra nada: lo que el plan ya no incluye queda para consultar.</p></details>
-        <details><summary>¿Sirve para mi negocio?</summary><p>Si vendes productos en mostrador —tienda, panadería, café, minimercado, papelería— FIRST está pensado para ti. La mejor forma de saberlo es la caja de arriba.</p></details>
+        <details><summary>¿Sirve para mi negocio?</summary><p>Si vendes productos en mostrador —tienda, panadería, café, minimercado, papelería— FIRST está pensado para ti.</p></details>
       </div>
     </section>
 
@@ -216,7 +177,8 @@
   <footer class="pie">
     <div class="contenedor pie-fila">
       <img src="img/first.svg" alt="FIRST" width="80" height="20">
-      <span>Hecho por Lemu Studio · © 2026</span>
+      <!-- The studio credit, as in the POS footer. -->
+      <span class="pie-creditos">Powered by <strong class="pie-marca">Lemu Studio</strong> &nbsp;·&nbsp; © <span id="pieAnio">2026</span></span>
     </div>
   </footer>
 

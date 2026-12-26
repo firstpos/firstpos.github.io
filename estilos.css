@@ -81,64 +81,12 @@ p { margin: 0; }
 .inicio-bajada { color: var(--texto-2); font-size: 1.1rem; margin: 18px 0 28px; max-width: 34em; }
 .inicio-bajada strong { color: var(--texto); }
 .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
-.solo-movil { display: none; }
 .sellos { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; color: var(--texto-2); font-size: 0.92rem; }
 .sellos li { display: flex; align-items: center; gap: 8px; }
 .sellos svg { width: 18px; height: 18px; fill: none; stroke: var(--morado-texto); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Demo register */
-.demo { position: relative; background: var(--superficie); border: 1px solid var(--borde); border-radius: 16px; box-shadow: var(--sombra); overflow: hidden; }
-.demo-barra { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--elevado); border-bottom: 1px solid var(--borde); }
-.demo-barra img { width: 64px; }
-.demo-caja { color: var(--texto-3); font-size: 0.85rem; }
-.demo-guia { display: flex; align-items: center; gap: 10px; padding: 10px 16px; font-size: 0.92rem; color: var(--morado-texto); background: rgba(88, 101, 242, 0.1); border-bottom: 1px solid var(--borde); }
 .paso { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--morado); color: #fff; font-size: 0.78rem; font-weight: 700; flex: none; }
-.demo-cuerpo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-.demo-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; padding: 14px; align-content: start; }
-.producto {
-  display: flex; flex-direction: column; gap: 2px; text-align: left;
-  padding: 12px; min-height: 92px; border-radius: var(--radio);
-  background: var(--elevado); border: 1px solid var(--borde); color: var(--texto);
-  font: inherit; cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease, transform 0.1s ease;
-}
-.producto:hover:not(:disabled) { border-color: var(--morado); background: var(--hover); }
-.producto:active:not(:disabled) { transform: scale(0.98); }
-.producto:disabled { opacity: 0.45; cursor: not-allowed; }
-.producto-nombre { font-weight: 600; font-size: 0.9rem; line-height: 1.25; }
-.producto-precio { color: var(--morado-texto); font-size: 0.88rem; margin-top: auto; }
-.producto-stock { color: var(--texto-3); font-size: 0.78rem; }
-.producto-stock.bajo { color: var(--aviso); }
-.producto.latido { animation: latido 0.5s ease; }
-@keyframes latido { 50% { border-color: var(--aviso); background: rgba(240, 178, 50, 0.12); } }
-.demo-ticket { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-left: 1px solid var(--borde); }
-.demo-titulo { font-size: 0.78rem; font-weight: 600; color: var(--texto-3); text-transform: uppercase; letter-spacing: 0.06em; }
-.demo-lineas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; min-height: 120px; font-size: 0.88rem; }
-.demo-lineas li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
-.demo-lineas .vacio, .demo-kardex .vacio { display: block; color: var(--texto-3); }
-.cantidad { display: inline-flex; align-items: center; gap: 4px; }
-.cantidad button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--borde-fuerte); background: transparent; color: var(--texto); cursor: pointer; font: inherit; line-height: 1; }
-.cantidad button:hover { background: var(--hover); }
-.demo-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--borde-fuerte); }
-.demo-total strong { font-size: 1.35rem; }
-.demo-kardex { padding: 12px 16px 14px; border-top: 1px solid var(--borde); background: rgba(0, 0, 0, 0.12); }
-.demo-kardex ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; color: var(--texto-2); min-height: 44px; }
-.demo-kardex li.nuevo { animation: aparecer 0.6s ease; }
-.demo-kardex .menos { color: var(--peligro-texto); font-weight: 600; }
-@keyframes aparecer { from { opacity: 0; transform: translateY(-4px); background: rgba(88, 101, 242, 0.18); } }
-.demo-aviso { position: absolute; right: 14px; bottom: 14px; max-width: calc(100% - 28px); overflow: hidden; text-overflow: ellipsis; background: var(--elevado); border: 1px solid var(--morado); color: var(--texto); padding: 8px 16px; border-radius: 999px; font-size: 0.88rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-.demo-aviso.visible { opacity: 1; }
-.demo.sin-internet .demo-barra { background: color-mix(in srgb, var(--aviso) 12%, var(--elevado)); }
 
-/* Payment inside the demo */
-.demo-cobro { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.55); padding: 16px; }
-.demo-cobro[hidden] { display: none; }
-.demo-cobro-caja { width: min(100%, 380px); background: var(--elevado); border: 1px solid var(--borde-fuerte); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-.demo-cobro-caja h2 { font-size: 1.2rem; }
-.billetes { display: flex; flex-wrap: wrap; gap: 8px; }
-.billete { padding: 8px 12px; border-radius: var(--radio-chico); border: 1px solid var(--borde-fuerte); background: transparent; color: var(--texto); font: inherit; font-size: 0.9rem; cursor: pointer; }
-.billete:hover { background: var(--hover); }
-.billete[aria-pressed="true"] { border-color: var(--morado); background: var(--morado-suave); }
-.cambio { font-weight: 600; min-height: 1.6em; }
 .fila-botones { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
 /* Tabs and switches */
@@ -225,6 +173,9 @@ details p { color: var(--texto-2); margin-top: 10px; }
 .pie { padding: 28px 0; border-top: 1px solid var(--borde); color: var(--texto-3); font-size: 0.88rem; }
 .pie-fila { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .pie img { width: 80px; opacity: 0.8; }
+/* The studio credit as in the POS footer: soft credits, the studio name in the brand colour. */
+.pie-creditos { color: color-mix(in srgb, var(--texto-3) 70%, transparent); }
+.pie-marca { color: var(--morado-texto); font-weight: 700; }
 
 /* Purchase dialog */
 .compra { width: min(100% - 32px, 440px); padding: 26px; border: 1px solid var(--borde-fuerte); border-radius: 16px; background: var(--elevado); color: var(--texto); }
@@ -234,20 +185,31 @@ details p { color: var(--texto-2); margin-top: 10px; }
 .compra-resumen strong { color: var(--texto); }
 .compra .fila-botones { margin-top: 18px; }
 
+/* The dashboard picture: a resting angle, leaning toward the mouse (landing.js). */
+.vista { perspective: 1600px; }
+.vista-marco {
+  --giro-x: 5deg; --giro-y: -12deg; --brillo-x: 25%; --brillo-y: 15%;
+  position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--borde-fuerte);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 90px rgba(88, 101, 242, 0.2);
+  transform: rotateX(var(--giro-x)) rotateY(var(--giro-y));
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.vista-marco.activo { transition: transform 0.15s ease-out; }
+.vista-marco img { display: block; width: 100%; height: auto; }
+.vista-brillo { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(520px circle at var(--brillo-x) var(--brillo-y), rgba(255, 255, 255, 0.09), transparent 55%); }
+
 /* Narrow screens */
 @media (max-width: 980px) {
   .inicio-fila { grid-template-columns: 1fr; }
   .dia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .planes { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
-  .solo-movil { display: inline-flex; }
+  .vista-marco { --giro-x: 0deg; --giro-y: 0deg; }
 }
 @media (max-width: 720px) {
   .menu { display: none; }
   .cabecera-fila { justify-content: space-between; }
   .inicio { padding-top: 32px; }
-  .demo-cuerpo { grid-template-columns: 1fr; }
-  .demo-ticket { border-left: 0; border-top: 1px solid var(--borde); }
-  .demo-lineas { min-height: 0; }
   .dia, .dos-columnas, .saber { grid-template-columns: 1fr; }
   .seccion { padding: 64px 0; }
   .panel { padding: 22px; }

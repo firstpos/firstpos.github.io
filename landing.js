@@ -1,4 +1,4 @@
-// FIRST POS landing: the demo register, the closing count, linking a register and the plans.
+// FIRST POS landing: the leaning dashboard picture, the closing count, linking a register and the plans.
 // Everything here is fictional and stays in this page: nothing is sent or stored.
 "use strict";
 
@@ -15,257 +15,56 @@ const $ = (id) => document.getElementById(id);
 const pesos = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
 const dinero = (n) => pesos.format(n);
 
-// ---- Demo register -------------------------------------------------------------------------
-const productos = [
-  { id: "tinto", nombre: "Café tinto", precio: 2500, stock: 24 },
-  { id: "pandebono", nombre: "Pan de bono", precio: 3000, stock: 12 },
-  { id: "jugo", nombre: "Jugo de mora", precio: 6000, stock: 8 },
-  { id: "empanada", nombre: "Empanada", precio: 2800, stock: 5 },
-  { id: "agua", nombre: "Agua 600 ml", precio: 2500, stock: 16 },
-  { id: "arepa", nombre: "Arepa con queso", precio: 5500, stock: 4 },
-];
-const BASE_CAJA = 50000;
-const carrito = new Map();
-let numeroVenta = 0;
-let efectivoCobrado = 0;
-let medio = "efectivo";
-let recibido = 0;
-let guiaPaso = 1;
-
-const guias = {
-  1: [1, "Toca un producto para agregarlo"],
-  2: [2, "Cuando quieras, pulsa «Cobrar»"],
-  3: [3, "Elige con cuánto te pagan y confirma"],
-  4: ["✓", "Listo. Mira abajo cómo bajó el inventario. ¿Y si apagas el internet?"],
-  5: ["✓", "Sin internet y sigues vendiendo. Así de simple."],
-};
-function guia(paso) {
-  if (paso < guiaPaso && paso !== 1) return;
-  guiaPaso = paso;
-  const [marca, texto] = guias[paso];
-  $("demoGuia").innerHTML = "";
-  const circulo = document.createElement("span");
-  circulo.className = "paso";
-  circulo.textContent = marca;
-  $("demoGuia").append(circulo, " " + texto);
-}
-
-let avisoReloj;
-function aviso(texto) {
-  const el = $("demoAviso");
-  el.textContent = texto;
-  el.classList.add("visible");
-  clearTimeout(avisoReloj);
-  avisoReloj = setTimeout(() => el.classList.remove("visible"), 2600);
-}
-
-function pintarProductos() {
-  const lista = $("demoProductos");
-  lista.innerHTML = "";
-  for (const p of productos) {
-    const enCarrito = carrito.get(p.id) || 0;
-    const libre = p.stock - enCarrito;
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "producto";
-    b.dataset.id = p.id;
-    b.disabled = p.stock === 0;
-    const nombre = document.createElement("span");
-    nombre.className = "producto-nombre";
-    nombre.textContent = p.nombre;
-    const precio = document.createElement("span");
-    precio.className = "producto-precio";
-    precio.textContent = dinero(p.precio);
-    const stock = document.createElement("span");
-    stock.className = "producto-stock" + (p.stock > 0 && p.stock <= 3 ? " bajo" : "");
-    stock.textContent = p.stock === 0 ? "Agotado" : p.stock <= 3 ? `Quedan ${p.stock}` : `${p.stock} und.`;
-    b.append(nombre, precio, stock);
-    b.setAttribute("aria-label", `Agregar ${p.nombre}, ${dinero(p.precio)}, ${p.stock === 0 ? "agotado" : p.stock + " disponibles"}`);
-    b.addEventListener("click", () => agregar(p.id, b));
-    if (libre <= 0 && p.stock > 0) b.title = "Ya están todas en la venta";
-    lista.append(b);
-  }
-}
-
-function agregar(id, boton) {
-  const p = productos.find((x) => x.id === id);
-  const enCarrito = carrito.get(id) || 0;
-  // Like the POS: it never sells what is not there.
-  if (enCarrito >= p.stock) {
-    boton?.classList.remove("latido");
-    void boton?.offsetWidth;
-    boton?.classList.add("latido");
-    aviso(`Solo hay ${p.stock} de ${p.nombre}`);
-    return;
-  }
-  carrito.set(id, enCarrito + 1);
-  pintarCarrito();
-  guia(2);
-}
-
-function cambiarCantidad(id, delta) {
-  const nueva = (carrito.get(id) || 0) + delta;
-  if (delta > 0) return agregar(id, document.querySelector(`.producto[data-id="${id}"]`));
-  if (nueva <= 0) carrito.delete(id);
-  else carrito.set(id, nueva);
-  pintarCarrito();
-}
-
-const total = () => [...carrito].reduce((s, [id, n]) => s + productos.find((p) => p.id === id).precio * n, 0);
-
-function pintarCarrito() {
-  const lista = $("demoLineas");
-  lista.innerHTML = "";
-  if (!carrito.size) {
-    const li = document.createElement("li");
-    li.className = "vacio";
-    li.textContent = "Todavía no hay productos";
-    lista.append(li);
-  }
-  for (const [id, n] of carrito) {
-    const p = productos.find((x) => x.id === id);
-    const li = document.createElement("li");
-    const cantidad = document.createElement("span");
-    cantidad.className = "cantidad";
-    const menos = document.createElement("button");
-    menos.type = "button";
-    menos.textContent = "−";
-    menos.setAttribute("aria-label", `Quitar un ${p.nombre}`);
-    menos.addEventListener("click", () => cambiarCantidad(id, -1));
-    const mas = document.createElement("button");
-    mas.type = "button";
-    mas.textContent = "+";
-    mas.setAttribute("aria-label", `Agregar un ${p.nombre}`);
-    mas.addEventListener("click", () => cambiarCantidad(id, 1));
-    cantidad.append(menos, String(n), mas);
-    const nombre = document.createElement("span");
-    nombre.textContent = p.nombre;
-    const valor = document.createElement("span");
-    valor.textContent = dinero(p.precio * n);
-    li.append(cantidad, nombre, valor);
-    lista.append(li);
-  }
-  $("demoTotal").textContent = dinero(total());
-  $("demoCobrar").disabled = !carrito.size;
-}
-
-// Payment
-function billetesPara(monto) {
-  const valores = [2000, 5000, 10000, 20000, 50000, 100000].filter((v) => v > monto);
-  return [monto, ...valores.slice(0, 3)];
-}
-function pintarBilletes() {
-  const caja = $("demoBilletes");
-  caja.innerHTML = "";
-  for (const v of billetesPara(total())) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "billete";
-    b.textContent = v === total() ? "Exacto" : dinero(v);
-    b.setAttribute("aria-pressed", String(v === recibido));
-    b.addEventListener("click", () => { recibido = v; pintarBilletes(); });
-    caja.append(b);
-  }
-  const cambio = recibido - total();
-  $("demoCambio").textContent = cambio > 0 ? `Cambio: ${dinero(cambio)}` : "Sin cambio";
-}
-function elegirMedio(nuevo) {
-  medio = nuevo;
-  document.querySelectorAll("[data-medio]").forEach((b) => {
-    const activo = b.dataset.medio === nuevo;
-    b.classList.toggle("activa", activo);
-    b.setAttribute("aria-pressed", String(activo));
+// ---- The dashboard picture leans toward the mouse ---------------------------------------
+// Only with a mouse and without reduced motion; on touch screens it keeps its resting angle.
+const marco = document.querySelector(".vista-marco");
+const conRaton = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (marco && conRaton && !sinMovimiento) {
+  const zona = document.querySelector(".inicio");
+  let cuadro = 0;
+  zona.addEventListener("pointermove", (ev) => {
+    cancelAnimationFrame(cuadro);
+    cuadro = requestAnimationFrame(() => {
+      const r = marco.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      const y = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+      marco.classList.add("activo");
+      marco.style.setProperty("--giro-y", (x * 12).toFixed(2) + "deg");
+      marco.style.setProperty("--giro-x", (-y * 9).toFixed(2) + "deg");
+      marco.style.setProperty("--brillo-x", ((x + 1) * 50).toFixed(1) + "%");
+      marco.style.setProperty("--brillo-y", ((y + 1) * 50).toFixed(1) + "%");
+    });
   });
-  $("demoEfectivo").hidden = nuevo !== "efectivo";
-}
-function abrirCobro() {
-  if (!carrito.size) return;
-  recibido = total();
-  $("demoCobroTotal").textContent = dinero(total());
-  elegirMedio("efectivo");
-  pintarBilletes();
-  $("demoCobro").hidden = false;
-  $("demoConfirmar").focus();
-  guia(3);
-}
-function cerrarCobro() {
-  $("demoCobro").hidden = true;
-  $("demoCobrar").focus();
-}
-function confirmarVenta() {
-  numeroVenta += 1;
-  const folio = "#" + String(numeroVenta).padStart(4, "0");
-  const lineas = [];
-  // One unit: the sale, the money and the stock change together (like Kardex.registrar in the POS).
-  for (const [id, n] of carrito) {
-    const p = productos.find((x) => x.id === id);
-    p.stock -= n;
-    lineas.push({ p, n });
-  }
-  if (medio === "efectivo") efectivoCobrado += total();
-  const vendido = total();
-  carrito.clear();
-  $("demoCobro").hidden = true;
-  pintarProductos();
-  pintarCarrito();
-  pintarKardex(folio, lineas);
-  actualizarCorte();
-  const internet = $("demoInternet").checked;
-  aviso(`Venta ${folio} guardada · ${dinero(vendido)}${internet ? "" : " · sin internet"}`);
-  const agotandose = lineas.find(({ p }) => p.stock > 0 && p.stock <= 3);
-  if (agotandose) setTimeout(() => aviso(`Se está acabando: quedan ${agotandose.p.stock} de ${agotandose.p.nombre}`), 2800);
-  guia(internet ? 4 : 5);
-  $("demoCobrar").focus();
+  zona.addEventListener("pointerleave", () => {
+    cancelAnimationFrame(cuadro);
+    marco.classList.remove("activo");
+    for (const p of ["--giro-y", "--giro-x", "--brillo-x", "--brillo-y"]) marco.style.removeProperty(p);
+  });
 }
 
-function pintarKardex(folio, lineas) {
-  const lista = $("demoKardex");
-  lista.querySelector(".vacio")?.remove();
-  for (const { p, n } of lineas.reverse()) {
-    const li = document.createElement("li");
-    li.className = "nuevo";
-    const menos = document.createElement("span");
-    menos.className = "menos";
-    menos.textContent = `−${n}`;
-    li.append(`Venta ${folio} · ${p.nombre} `, menos, ` · quedan ${p.stock}`);
-    lista.prepend(li);
-  }
-  while (lista.children.length > 4) lista.lastElementChild.remove();
-}
-
-// ---- Internet switches: the demo and the panel move together ------------------------------
+// ---- Internet switch ------------------------------------------------------------------------
 function ponerInternet(con) {
-  $("demoInternet").checked = con;
-  $("panelInternet").checked = con;
-  $("demoInternetTexto").textContent = con ? "Con internet" : "Sin internet";
   $("panelInternetTexto").textContent = con
-    ? "Con internet: apágalo y vuelve a vender arriba"
-    : "Sin internet: la caja de arriba sigue vendiendo";
-  document.querySelector(".demo").classList.toggle("sin-internet", !con);
-  if (!con) {
-    aviso("Sin internet. FIRST sigue vendiendo.");
-    if (guiaPaso >= 4) guia(5);
-  }
+    ? "Con internet: apágalo y mira"
+    : "Sin internet: FIRST sigue vendiendo, descontando inventario y cuadrando la caja";
 }
 
 // ---- Closing count ----------------------------------------------------------------------------
-function actualizarCorte() {
-  $("corteEsperado").textContent = dinero(BASE_CAJA + efectivoCobrado);
-  revisarCorte();
-}
+// A fictional day: the opening float plus the cash taken.
+const BASE_CAJA = 50000;
+const EFECTIVO_DIA = 236500;
 function revisarCorte() {
   const campo = $("corteContado");
   const resultado = $("corteResultado");
   const digitos = campo.value.replace(/\D/g, "");
   resultado.className = "corte-resultado";
   if (!digitos) {
-    resultado.textContent = efectivoCobrado
-      ? "Cuenta el efectivo y escríbelo: FIRST te dice si cuadra."
-      : "Base de $ 50.000 más el efectivo que cobres en la caja de arriba.";
+    resultado.textContent = "Base de $ 50.000 más $ 236.500 cobrados en efectivo. Escribe lo que contaste.";
     return;
   }
   const contado = Number(digitos);
-  const diferencia = contado - (BASE_CAJA + efectivoCobrado);
+  const diferencia = contado - (BASE_CAJA + EFECTIVO_DIA);
   if (diferencia === 0) {
     resultado.textContent = "Cuadra exacto ✓";
     resultado.classList.add("cuadra");
@@ -424,15 +223,8 @@ function abrirCompra(plan, cajas) {
 }
 
 // ---- Wiring -----------------------------------------------------------------------------------
-pintarProductos();
-pintarCarrito();
 pintarPlanes();
-$("demoCobrar").addEventListener("click", abrirCobro);
-$("demoCancelar").addEventListener("click", cerrarCobro);
-$("demoConfirmar").addEventListener("click", confirmarVenta);
-$("demoCobro").addEventListener("keydown", (ev) => { if (ev.key === "Escape") cerrarCobro(); });
-document.querySelectorAll("[data-medio]").forEach((b) => b.addEventListener("click", () => elegirMedio(b.dataset.medio)));
-$("demoInternet").addEventListener("change", (ev) => ponerInternet(ev.target.checked));
+$("pieAnio").textContent = String(new Date().getFullYear());
 $("panelInternet").addEventListener("change", (ev) => ponerInternet(ev.target.checked));
 $("corteContado").addEventListener("input", formatearCampo);
 $("unirBoton").addEventListener("click", unirCaja);
