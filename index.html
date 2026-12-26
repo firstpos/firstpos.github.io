@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIRST POS · Punto de venta para tu negocio</title>
+  <meta name="description" content="FIRST POS lleva tus ventas, tu inventario y tu caja en un solo lugar, incluso sin internet. Pruébalo en la página.">
+  <meta name="theme-color" content="#111318">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/first.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a href="#" class="marca" aria-label="FIRST POS, inicio"><img src="img/first.svg" alt="FIRST" width="112" height="28"></a>
+      <nav class="menu" aria-label="Secciones">
+        <a href="#dia">Cómo funciona</a>
+        <a href="#planes">Planes</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <a href="#planes" class="boton boton-primario boton-chico">Ver planes</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Inicio: el mensaje a la izquierda y la caja de demostración a la derecha. -->
+    <section class="inicio">
+      <div class="contenedor inicio-fila">
+        <div class="inicio-texto">
+          <p class="etiqueta">Punto de venta para Windows y Mac</p>
+          <h1>Vende, cuenta y cierra la caja <span class="resalte">sin perder el hilo.</span></h1>
+          <p class="inicio-bajada">FIRST lleva tus ventas, tu inventario y tu efectivo en un solo lugar, incluso cuando se va el internet. No hace falta que te lo creamos: <strong>toca un producto de la caja y cóbralo.</strong></p>
+          <div class="acciones">
+            <a href="#planes" class="boton boton-primario">Ver planes</a>
+            <a href="#demo" class="boton boton-secundario solo-movil">Probar la caja</a>
+          </div>
+          <ul class="sellos" aria-label="Lo esencial">
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01"/><path d="M3 3l18 18"/></svg>Vende sin internet</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Tus datos en tu equipo</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="9" height="12" rx="1.5"/><rect x="13" y="5" width="9" height="12" rx="1.5"/><path d="M6.5 20h11"/></svg>Hasta 10 cajas</li>
+          </ul>
+        </div>
+
+        <div class="demo" id="demo" aria-label="Caja de demostración con datos ficticios">
+          <div class="demo-barra">
+            <img src="img/first.svg" alt="" width="64" height="16">
+            <span class="demo-caja">Caja 1 · Ana</span>
+            <label class="interruptor" title="Apaga el internet y sigue vendiendo">
+              <input type="checkbox" id="demoInternet" checked>
+              <span class="interruptor-pista" aria-hidden="true"></span>
+              <span class="interruptor-texto" id="demoInternetTexto">Con internet</span>
+            </label>
+          </div>
+          <p class="demo-guia" id="demoGuia" aria-live="polite"><span class="paso">1</span> Toca un producto para agregarlo</p>
+          <div class="demo-cuerpo">
+            <div class="demo-productos" id="demoProductos"></div>
+            <aside class="demo-ticket" aria-label="Venta actual">
+              <h2 class="demo-titulo">Venta actual</h2>
+              <ul class="demo-lineas" id="demoLineas"><li class="vacio">Todavía no hay productos</li></ul>
+              <div class="demo-total"><span>Total</span><strong id="demoTotal">$ 0</strong></div>
+              <button type="button" class="boton boton-primario boton-ancho" id="demoCobrar" disabled>Cobrar</button>
+            </aside>
+          </div>
+          <div class="demo-kardex">
+            <h2 class="demo-titulo">Inventario, en vivo</h2>
+            <ul id="demoKardex" aria-live="polite"><li class="vacio">Cada venta descuenta el inventario y deja su movimiento aquí.</li></ul>
+          </div>
+
+          <!-- Cobro dentro de la caja de demostración. -->
+          <div class="demo-cobro" id="demoCobro" hidden>
+            <div class="demo-cobro-caja" role="dialog" aria-modal="true" aria-labelledby="demoCobroTitulo">
+              <h2 id="demoCobroTitulo">Cobrar <span id="demoCobroTotal"></span></h2>
+              <div class="pestanas" role="group" aria-label="Medio de pago">
+                <button type="button" class="pestana activa" data-medio="efectivo" aria-pressed="true">Efectivo</button>
+                <button type="button" class="pestana" data-medio="transferencia" aria-pressed="false">Transferencia</button>
+              </div>
+              <div id="demoEfectivo">
+                <p class="sutil">¿Con cuánto te paga?</p>
+                <div class="billetes" id="demoBilletes"></div>
+                <p class="cambio" id="demoCambio"></p>
+              </div>
+              <div class="fila-botones">
+                <button type="button" class="boton boton-secundario" id="demoCancelar">Volver</button>
+                <button type="button" class="boton boton-primario" id="demoConfirmar">Confirmar venta</button>
+              </div>
+            </div>
+          </div>
+          <p class="demo-aviso" id="demoAviso" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Un día con FIRST: cuatro momentos; el último usa las ventas de la demo. -->
+    <section class="seccion" id="dia">
+      <div class="contenedor">
+        <p class="etiqueta">Un día con FIRST</p>
+        <h2 class="titulo">Del primer café al cierre, todo cuadra.</h2>
+        <ol class="dia">
+          <li class="momento">
+            <span class="momento-hora">7:00 a. m.</span>
+            <h3>Abres el turno</h3>
+            <p>Cuentas la base, la escribes y empiezas. Cada caja y cada cajero tienen su propio turno.</p>
+          </li>
+          <li class="momento">
+            <span class="momento-hora">Todo el día</span>
+            <h3>Vendes sin pensarlo</h3>
+            <p>Busca, toca y cobra en efectivo, transferencia o ambos. Con lector de códigos, todavía más rápido.</p>
+          </li>
+          <li class="momento">
+            <span class="momento-hora">Sin que lo notes</span>
+            <h3>El inventario se cuenta solo</h3>
+            <p>Cada venta descuenta lo que salió y deja el movimiento anotado. Te avisa cuando algo se está acabando.</p>
+          </li>
+          <li class="momento momento-corte">
+            <span class="momento-hora">9:00 p. m.</span>
+            <h3>Cierras la caja</h3>
+            <p>FIRST ya sabe cuánto debería haber. Tú solo cuentas.</p>
+            <div class="corte">
+              <div class="corte-fila"><span>Debería haber</span><strong id="corteEsperado">$ 50.000</strong></div>
+              <label class="corte-fila" for="corteContado"><span>Contaste</span>
+                <input id="corteContado" inputmode="numeric" autocomplete="off" placeholder="Escribe el valor"></label>
+              <p class="corte-resultado" id="corteResultado" aria-live="polite">Base de $ 50.000 más el efectivo que cobres en la caja de arriba.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Sin internet y más cajas. -->
+    <section class="seccion seccion-alterna">
+      <div class="contenedor dos-columnas">
+        <article class="panel">
+          <p class="etiqueta">Sin internet</p>
+          <h2 class="titulo-chico">Se fue el internet. La fila no se detiene.</h2>
+          <p>FIRST trabaja en tu computador: vende, descuenta inventario y cierra la caja sin conexión. Solo necesita internet de vez en cuando para confirmar tu licencia, con hasta 15 días de margen.</p>
+          <label class="interruptor interruptor-grande">
+            <input type="checkbox" id="panelInternet" checked>
+            <span class="interruptor-pista" aria-hidden="true"></span>
+            <span class="interruptor-texto" id="panelInternetTexto">Con internet: apágalo y vuelve a vender arriba</span>
+          </label>
+        </article>
+        <article class="panel">
+          <p class="etiqueta">Cuando crezcas</p>
+          <h2 class="titulo-chico">Una caja más, con un solo código.</h2>
+          <p>La caja principal te da un código; lo escribes en la nueva y listo. Las dos venden del mismo inventario, con los mismos usuarios y sin ventas repetidas.</p>
+          <div class="unir" id="unir">
+            <div class="unir-caja"><span class="unir-icono" aria-hidden="true"></span><span>Caja principal</span><code id="unirCodigo">K7Q2-M9XD</code></div>
+            <div class="unir-enlace" aria-hidden="true"></div>
+            <div class="unir-caja unir-nueva"><span class="unir-icono" aria-hidden="true"></span><span>Caja nueva</span><code id="unirEscrito">____-____</code></div>
+          </div>
+          <button type="button" class="boton boton-secundario" id="unirBoton">Unir la segunda caja</button>
+          <p class="sutil" id="unirTexto" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Planes: una pregunta sencilla sugiere el plan; comprar está a un clic. -->
+    <section class="seccion" id="planes">
+      <div class="contenedor">
+        <p class="etiqueta">Planes</p>
+        <h2 class="titulo">Elige con calma. Cambiar después es fácil.</h2>
+        <div class="elegir">
+          <label for="cuantasCajas" class="elegir-pregunta">¿Cuántas cajas vas a usar? <strong id="cuantasTexto">1 caja</strong></label>
+          <input type="range" id="cuantasCajas" min="1" max="10" value="1">
+          <div class="pestanas" role="group" aria-label="Período de pago">
+            <button type="button" class="pestana activa" data-periodo="mensual" aria-pressed="true">Mensual</button>
+            <button type="button" class="pestana" data-periodo="anual" aria-pressed="false">Anual</button>
+          </div>
+        </div>
+        <div class="planes" id="planesLista"></div>
+        <p class="sutil centrado" id="planesNota"></p>
+      </div>
+    </section>
+
+    <!-- Lo que conviene saber antes de comprar: promesas verdaderas. -->
+    <section class="seccion seccion-alterna">
+      <div class="contenedor">
+        <p class="etiqueta">Antes de elegir</p>
+        <h2 class="titulo">Lo que conviene saber.</h2>
+        <ul class="saber">
+          <li><strong>Factura electrónica:</strong> FIRST no emite factura electrónica ni documento equivalente de la DIAN. Lleva tus ventas, tu inventario y tu caja; la facturación electrónica se hace aparte.</li>
+          <li><strong>Equipos:</strong> se instala en Windows 10 u 11 y en Mac.</li>
+          <li><strong>Tus datos:</strong> quedan en tu computador. Haces respaldos cuando quieras y puedes llevarlos a otro equipo.</li>
+          <li><strong>Si un día no pagas:</strong> nunca pierdes nada. Tras unos días de aviso la caja deja de vender, pero puedes ver, exportar y respaldar todo.</li>
+          <li><strong>Por ahora:</strong> vendemos solo a negocios en Colombia.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion" id="preguntas">
+      <div class="contenedor angosto">
+        <p class="etiqueta">Preguntas</p>
+        <h2 class="titulo">Preguntas frecuentes</h2>
+        <details><summary>¿Necesito internet para vender?</summary><p>No. FIRST vende, descuenta inventario y cierra la caja sin conexión. Se conecta de vez en cuando para confirmar la licencia; tienes hasta 15 días sin internet antes de que lo pida.</p></details>
+        <details><summary>¿Puedo usar varias cajas?</summary><p>Sí, desde el plan Standard (hasta 3) y en Pro (hasta 10). Las cajas trabajan en la misma red del negocio y comparten inventario y usuarios.</p></details>
+        <details><summary>¿Qué pasa con mis datos si cancelo?</summary><p>Siguen en tu computador. Puedes verlos, exportarlos y respaldarlos siempre.</p></details>
+        <details><summary>¿Puedo cambiar de plan?</summary><p>Sí. Al subir se activan las funciones nuevas; al bajar no se borra nada: lo que el plan ya no incluye queda para consultar.</p></details>
+        <details><summary>¿Sirve para mi negocio?</summary><p>Si vendes productos en mostrador —tienda, panadería, café, minimercado, papelería— FIRST está pensado para ti. La mejor forma de saberlo es la caja de arriba.</p></details>
+      </div>
+    </section>
+
+    <section class="cierre">
+      <div class="contenedor cierre-fila">
+        <div>
+          <h2>Cuando estés listo, empezar toma minutos.</h2>
+          <p>Eliges tu plan, pagas y recibes tu código. Lo escribes en FIRST y a vender.</p>
+        </div>
+        <a href="#planes" class="boton boton-primario">Elegir mi plan</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <img src="img/first.svg" alt="FIRST" width="80" height="20">
+      <span>Hecho por Lemu Studio · © 2026</span>
+    </div>
+  </footer>
+
+  <!-- Compra: resumen del plan y un solo botón para seguir. -->
+  <dialog class="compra" id="compra" aria-labelledby="compraTitulo">
+    <form method="dialog">
+      <h2 id="compraTitulo">Plan <span id="compraPlan"></span></h2>
+      <ul class="compra-resumen" id="compraResumen"></ul>
+      <p class="sutil" id="compraNota"></p>
+      <div class="fila-botones">
+        <button class="boton boton-secundario" value="cancelar">Volver</button>
+        <a class="boton boton-primario" id="compraSeguir" href="#">Continuar al pago</a>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="landing.js"></script>
+</body>
+</html>
