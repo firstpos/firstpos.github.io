@@ -1,0 +1,5 @@
+{
+  "formato": 1,
+  "contenido": "{\"app\":\"first-pos\",\"version\":\"0.54.1\",\"fecha\":\"2026-12-26\",\"notas\":\"Versión de prueba: comprueba que FIRST POS se actualiza sola. Mismo contenido que 0.54.0.\",\"windows\":{\"url\":\"https://github.com/firstpos/descargas/releases/download/v0.54.1/FIRST-POS-0.54.1-instalador.exe\",\"tamano\":124091371,\"sha512\":\"S696nh+DVDjw8xK6vUHpWpbcVBMzQr+wM4AtXqfm2Haw7BJAqr03rpWHreTx6m6F9HDbKzLq6jEJj5aBn1znFQ==\",\"pagina\":\"https://github.com/firstpos/descargas/releases/tag/v0.54.1\"},\"mac\":{\"pagina\":\"https://github.com/firstpos/descargas/releases/tag/v0.54.1\"}}",
+  "firma": "tqjr31Hl67oz9lSPu697y9QHrr1EB+YIv0K0FEVsyXNNTAUI2LVWmMY6oUHWDD7zdp51FxXu63aDqe/EaTPfBQ=="
+}
